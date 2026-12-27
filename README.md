@@ -1,6 +1,7 @@
 # Webhook Crash Lab
 
 Finds the exact moment a crash makes a payment webhook lose money.
+
 ![Report showing that a crash loses a payment of 499](report.png)
 
 *A crash just before the wallet update: the balance should be 1499, but payment_1 is lost and it ends at 1000.*
@@ -48,12 +49,13 @@ You need Node.js 22.24 or newer and MongoDB on port 27017.
 
 ```
 npm install
-node src/main.js claim-first
+npm run demo
 node src/main.js safe
-node --test
+npm test
 ```
 
-Each run empties the `crashlab_test` database.
+`npm run demo` tests the `claim-first` handler, so failures there are expected.
+Each run saves `report.html` and empties the `crashlab_test` database.
 
 ## How it is built
 
@@ -70,3 +72,7 @@ Each run empties the `crashlab_test` database.
 - Ignores dates and generated ids when comparing data
 - Does not test events arriving in a different order
 - Does not see emails or calls to other services
+
+## License
+
+MIT
