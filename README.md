@@ -1,6 +1,17 @@
 # Webhook Crash Lab
 
 Finds the exact moment a crash makes a payment webhook lose money.
+![Report showing that a crash loses a payment of 499](report.png)
+
+*A crash just before the wallet update: the balance should be 1499, but payment_1 is lost and it ends at 1000.*
+
+<details>
+<summary>See the rest of the report</summary>
+
+![Results for payment_2](report-2.png)
+![Results for refund_1](report-3.png)
+
+</details>
 
 ## The problem
 
